@@ -23,8 +23,15 @@ pip install -r requirements.txt
 ```
 
 3. Выбрать, откуда взять модель:
-   - готовая: скачать папку `model` [по этой ссылке](ССЫЛКА_НА_МОДЕЛЬ) и положить рядом с ноутбуком
+   - готовая: скачать два файла из [релиза](https://github.com/Skrepn/buyer-max-price-extraction/releases/latest) в папку `model` рядом с ноутбуком
    - обучить заново: в первой ячейке поставить `TRAIN = True` (обучение около 40 минут)
+
+```
+mkdir model
+curl -L -o model/config.json https://github.com/Skrepn/buyer-max-price-extraction/releases/latest/download/config.json
+curl -L -o model/model.safetensors https://github.com/Skrepn/buyer-max-price-extraction/releases/latest/download/model.safetensors
+```
+
 4. Запустить ноутбук, он запишет `answer.csv`:
 
 ```
@@ -48,6 +55,7 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 - Метрику переписал из условия и проверил на примере оттуда: получается 1/3.
 - На val macro-F1 **0,843**: Goods 0,92, Transport 0,92, Realty 0,85, Services 0,68.
 - Пороги подобраны на той же val, поэтому я проверил, насколько это завышает оценку: подбирал пороги на одной половине val и считал на другой. В среднем по 200 разбиениям получилось 0,831.
+- Числа 0,458 и 0,831 считаются в последней ячейке ноутбука.
 - Лучшая эпоха тоже выбрана по val, так что на test я ждал около 0,83 или чуть ниже.
 - Перед отправкой проверил `answer.csv`: по одной строке на каждый chat_id, пустых полей нет, каждая цена дословно есть в сообщениях покупателя.
 - Stepik показал на test **0,824**: Goods 0,913, Transport 0,907, Realty 0,885, Services 0,593. Это близко к моему ожиданию.
