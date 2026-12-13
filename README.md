@@ -22,23 +22,14 @@ pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu118
 pip install -r requirements.txt
 ```
 
-3. Выбрать, откуда взять модель:
-   - готовая: скачать два файла из [релиза](https://github.com/Skrepn/buyer-max-price-extraction/releases/latest) в папку `model` рядом с ноутбуком
-   - обучить заново: в первой ячейке поставить `TRAIN = True` (обучение около 40 минут)
-
-```
-mkdir model
-curl -L -o model/config.json https://github.com/Skrepn/buyer-max-price-extraction/releases/latest/download/config.json
-curl -L -o model/model.safetensors https://github.com/Skrepn/buyer-max-price-extraction/releases/latest/download/model.safetensors
-```
-
+3. В первой ячейке ноутбука поставить `TRAIN = True`. Модель обучится и сохранится в папку `model`.
 4. Запустить ноутбук, он запишет `answer.csv`:
 
 ```
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 solution.ipynb
 ```
 
-С готовой моделью на видеокарте это около 2 минут. Если обучать заново, цифры могут чуть отличаться.
+На GTX 1660 Super обучение заняло около 40 минут. При повторном обучении цифры могут чуть отличаться.
 
 ## Как я пришел к решению
 
